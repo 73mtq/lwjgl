@@ -8,6 +8,8 @@ public class ChessPiece {
     private String name; // 棋子名称
     private int x; // 棋子X坐标
     private int y; // 棋子Y坐标
+    private boolean active; // 是否活跃
+
 
     /**
      * 构造函数
@@ -16,6 +18,8 @@ public class ChessPiece {
         this.name = name;
         this.x = x;
         this.y = y;
+        this.active = true;
+
     }
 
     /**
@@ -33,4 +37,17 @@ public class ChessPiece {
     public int getY() {
         return y;
     }
+    public void setActive(boolean active) {
+    this.active = active;
+    }
+    public boolean isActive() {
+        return active;
+    }
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+
+
 }

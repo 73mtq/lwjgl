@@ -53,4 +53,46 @@ public class ChessBoard {
             }
         }
     }
+    public ChessPiece getPieceAt(int x, int y) {
+    if (x >= 0 && x < SIZE && y >= 0 && y < SIZE) {
+        return board[x][y];
+    }
+    return null;
+    }
+    public void updatePiecePosition(ChessPiece piece) {
+    // 找到旧位置并清除
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            if (board[i][j] == piece) {
+                board[i][j] = null;
+                break;
+            }
+        }
+    }
+
+    // 设置新位置
+    int x = piece.getX();
+    int y = piece.getY();
+    if (x >= 0 && x < SIZE && y >= 0 && y < SIZE) {
+        board[x][y] = piece;
+    }
+    }
+    public List<ChessPiece> getAllPieces() {
+    List<ChessPiece> allPieces = new ArrayList<>();
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            if (board[i][j] != null) {
+                allPieces.add(board[i][j]);
+            }
+        }
+    }
+    return allPieces;
+    }
+    public int getSize() {
+        return SIZE;
+    }
+
+
+
+
 }

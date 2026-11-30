@@ -119,8 +119,15 @@ public class ChessGame {
 
         initializeGame();
     }
+    private ChessBoard board;
+    private Player redPlayer;
+    private Player bluePlayer;
 
     private void initializeGame() {
+        board = new ChessBoard();
+        redPlayer = new Player("红方", board);
+        bluePlayer = new Player("蓝方", board);
+        board.initializeBoard(redPlayer, bluePlayer);
         // 初始化红方棋子（左上角）
         redPieces[0] = new int[]{0, 0}; // 1号棋子
         redPieces[1] = new int[]{1, 0}; // 2号棋子
@@ -231,6 +238,14 @@ public class ChessGame {
             render();
             glfwSwapBuffers(window);
             glfwPollEvents();
+            if (redPlayer.hasWon()) {
+                System.out.println("红方胜利！");
+                gameOver = true;
+            } else if (bluePlayer.hasWon()) {
+                System.out.println("蓝方胜利！");
+                gameOver = true;
+            }
+
         }
     }
 
